@@ -1,0 +1,13 @@
+# Compilación
+bin/
+obj/
+
+# Visual Studio y VS Code
+.vs/
+.vscode/
+*.user
+*.suo
+
+# Sistema
+.DS_Store
+Thumbs.db

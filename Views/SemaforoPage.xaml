@@ -1,0 +1,72 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Semáforo (se abre desde el ícono de la bandeja), anclado abajo a la derecha, cerca del reloj.
+  Clic en una luz: la lista de equipos de ese estado se abre en otro panel, a la izquierda.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:h="clr-namespace:WidgetMonitor.Helpers"
+             xmlns:vm="clr-namespace:WidgetMonitor.ViewModels"
+             x:Class="WidgetMonitor.Views.SemaforoPage"
+             x:DataType="vm:SemaforoViewModel"
+             BackgroundColor="Transparent">
+
+    <!-- La lista de equipos va en su propio panel flotante, a la izquierda (ListaEquiposPage) -->
+    <Grid x:Name="Raiz" Padding="{StaticResource MargenVentana}" VerticalOptions="Start">
+
+        <VerticalStackLayout Spacing="12">
+            <Grid>
+                <!-- Carcasa gris del semáforo -->
+                <Border WidthRequest="64" HorizontalOptions="Start" StrokeThickness="0" StrokeShape="RoundRectangle 32"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource ChipClaro}, Dark={StaticResource ChipOscuro}}" />
+
+                <VerticalStackLayout Padding="0,10" Spacing="8" BindableLayout.ItemsSource="{Binding Luces}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="vm:LuzViewModel">
+                            <Grid ColumnDefinitions="64,*" HeightRequest="48"
+                                  SemanticProperties.Description="{Binding Nombre}">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding SeleccionarCommand}" CommandParameter="{Binding Estado}" />
+                                </Grid.GestureRecognizers>
+
+                                <!-- Franja de selección: nace en la mitad de la luz -->
+                                <Border Grid.ColumnSpan="2" Margin="32,0,0,0" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 0,24,0,24" BackgroundColor="{Binding ColorResaltado}" />
+
+                                <!-- Luz: encendida con el color del estado, apagada con borde punteado -->
+                                <Grid WidthRequest="48" HeightRequest="48" HorizontalOptions="Center">
+                                    <Ellipse Fill="{Binding ColorLuz}" />
+                                    <Ellipse IsVisible="{Binding Apagada}" StrokeThickness="2" StrokeDashArray="3,3"
+                                             Fill="{AppThemeBinding Light={StaticResource TarjetaClaro}, Dark={StaticResource TarjetaOscuro}}"
+                                             Stroke="{AppThemeBinding Light={StaticResource LineaClaro}, Dark={StaticResource LineaOscuro}}" />
+                                    <Label Text="{Binding Cantidad}" FontSize="{StaticResource TextoTitulo}" FontAttributes="Bold"
+                                           TextColor="{Binding ColorNumero}" HorizontalOptions="Center" VerticalOptions="Center" />
+                                </Grid>
+
+                                <Label Grid.Column="1" Text="{Binding Nombre}" FontAttributes="Bold" Margin="16,0,10,0" VerticalOptions="Center" />
+                            </Grid>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Pie: total, última actualización y configuración -->
+            <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource DivisorClaro}, Dark={StaticResource DivisorOscuro}}" />
+            <Grid ColumnDefinitions="*,32">
+                <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                    <Label Text="{Binding TextoTotal}" FontSize="{StaticResource TextoChico}" FontAttributes="Bold" />
+                    <Label Text="{Binding TextoActualizacion}" Style="{StaticResource TextoSecundario}" />
+                </VerticalStackLayout>
+                <Border Grid.Column="1" WidthRequest="32" HeightRequest="32" StrokeThickness="0" BackgroundColor="Transparent"
+                        StrokeShape="RoundRectangle 4" ToolTipProperties.Text="{h:T Configuracion}" SemanticProperties.Description="{h:T Configuracion}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding AbrirConfiguracionCommand}" />
+                    </Border.GestureRecognizers>
+                    <Path Style="{StaticResource IconoContorno}" WidthRequest="17" HeightRequest="17"
+                          Stroke="{AppThemeBinding Light={StaticResource TextoSecundarioClaro}, Dark={StaticResource TextoSecundarioOscuro}}"
+                          Data="{StaticResource IconoConfiguracion}" />
+                </Border>
+            </Grid>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

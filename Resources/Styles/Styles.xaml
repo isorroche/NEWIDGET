@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Medidas de Windows 11 (Fluent):
+  - Radios: 8 en ventanas y paneles flotantes, 4 en tarjetas, botones e íconos.
+  - Texto: 12 secundario, 14 normal, 18-20 títulos, 28 importe destacado.
+  - Espaciado: 16 en bordes de ventana, 12 dentro de tarjetas y entre secciones, 8 entre controles.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                    xmlns:conv="clr-namespace:WidgetMonitor.Converters">
+
+    <!-- Convertidores -->
+    <conv:ColorATextoConverter x:Key="ColorATexto" />
+    <conv:TrazoAGeometriaConverter x:Key="TrazoAGeometria" />
+    <conv:PorcentajeATamanioConverter x:Key="PorcentajeATamanio" />
+    <conv:InvertirBoolConverter x:Key="InvertirBool" />
+
+
+    <!-- Íconos genéricos (mismos trazos que Helpers/Trazos.cs) -->
+    <PathGeometry x:Key="IconoAlerta" Figures="M10.3,3.9 L2.4,17.5 A2,2 0 0 0 4.1,20.5 H19.9 A2,2 0 0 0 21.6,17.5 L13.7,3.9 A2,2 0 0 0 10.3,3.9 Z M12,9 V13 M12,17 H12.01" />
+    <PathGeometry x:Key="IconoReloj" Figures="M12,3 A9,9 0 1 1 11.99,3 Z M12,7 V12 L15,14" />
+    <PathGeometry x:Key="IconoSucursal" Figures="M3,21 H21 M5,21 V8 L12,3 L19,8 V21 M9,21 V15 H15 V21" />
+    <PathGeometry x:Key="IconoUbicacion" Figures="M12,21 C12,21 5,14.8 5,9.5 A7,7 0 0 1 19,9.5 C19,14.8 12,21 12,21 Z M14.5,9.5 A2.5,2.5 0 1 1 9.5,9.5 A2.5,2.5 0 1 1 14.5,9.5 Z" />
+    <PathGeometry x:Key="IconoAgregarDescargo" Figures="M7.9,20 A9,9 0 1 0 4,16.1 L2,22 Z M8,12 H16 M12,8 V16" />
+    <PathGeometry x:Key="IconoFlecha" Figures="M4,6 L8,10 L12,6" />
+    <PathGeometry x:Key="IconoCerrar" Figures="M4,4 L12,12 M12,4 L4,12" />
+    <PathGeometry x:Key="IconoActualizar" Figures="M20,11 A8,8 0 1 0 17.7,16.7 M20,4 V11 H13" />
+    <PathGeometry x:Key="IconoOjo" Figures="M2,12 C2,12 5.6,5 12,5 C18.4,5 22,12 22,12 C22,12 18.4,19 12,19 C5.6,19 2,12 2,12 Z M15,12 A3,3 0 1 1 9,12 A3,3 0 1 1 15,12 Z" />
+    <PathGeometry x:Key="IconoConfiguracion" Figures="M15,12 A3,3 0 1 1 9,12 A3,3 0 1 1 15,12 Z M19.4,15 a1.7,1.7 0 0 0 .3,1.8 l.1,.1 a2,2 0 1 1 -2.8,2.8 l-.1,-.1 a1.7,1.7 0 0 0 -1.8,-.3 a1.7,1.7 0 0 0 -1,1.5 V21 a2,2 0 1 1 -4,0 v-.1 a1.7,1.7 0 0 0 -1.1,-1.5 a1.7,1.7 0 0 0 -1.8,.3 l-.1,.1 a2,2 0 1 1 -2.8,-2.8 l.1,-.1 a1.7,1.7 0 0 0 .3,-1.8 a1.7,1.7 0 0 0 -1.5,-1 H3 a2,2 0 1 1 0,-4 h.1 a1.7,1.7 0 0 0 1.5,-1.1 a1.7,1.7 0 0 0 -.3,-1.8 l-.1,-.1 a2,2 0 1 1 2.8,-2.8 l.1,.1 a1.7,1.7 0 0 0 1.8,.3 H9 a1.7,1.7 0 0 0 1,-1.5 V3 a2,2 0 1 1 4,0 v.1 a1.7,1.7 0 0 0 1,1.5 a1.7,1.7 0 0 0 1.8,-.3 l.1,-.1 a2,2 0 1 1 2.8,2.8 l-.1,.1 a1.7,1.7 0 0 0 -.3,1.8 V9 a1.7,1.7 0 0 0 1.5,1 H21 a2,2 0 1 1 0,4 h-.1 a1.7,1.7 0 0 0 -1.5,1 Z" />
+
+    <!-- Tamaños -->
+    <x:Double x:Key="TextoChico">12</x:Double>
+    <x:Double x:Key="TextoNormal">14</x:Double>
+    <x:Double x:Key="TextoSubtitulo">18</x:Double>
+    <x:Double x:Key="TextoTitulo">20</x:Double>
+    <x:Double x:Key="TextoDestacado">28</x:Double>
+    <x:Double x:Key="AnchoBotonDesplegable">196</x:Double>
+    <Thickness x:Key="MargenVentana">16</Thickness>
+    <Thickness x:Key="MargenTarjeta">16,12</Thickness>
+
+    <!-- Fuente de Windows 11 -->
+    <x:String x:Key="Fuente">Segoe UI Variable Text</x:String>
+
+    <!-- Texto base -->
+    <Style TargetType="Label">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+        <Setter Property="FontSize" Value="{StaticResource TextoNormal}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextoClaro}, Dark={StaticResource TextoOscuro}}" />
+    </Style>
+
+    <Style x:Key="TextoSecundario" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TextoChico}" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource TextoSecundarioClaro}, Dark={StaticResource TextoSecundarioOscuro}}" />
+    </Style>
+
+    <Style x:Key="Rotulo" TargetType="Label" BasedOn="{StaticResource TextoSecundario}">
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="TextTransform" Value="Uppercase" />
+        <Setter Property="CharacterSpacing" Value="0.6" />
+    </Style>
+
+    <!-- Tarjeta interna (sólida, radio 4) -->
+    <Style x:Key="Tarjeta" TargetType="Border">
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource TarjetaClaro}, Dark={StaticResource TarjetaOscuro}}" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource BordeTarjetaClaro}, Dark={StaticResource BordeTarjetaOscuro}}" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 4" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- Botón secundario con texto + flecha, ancho fijo -->
+    <Style x:Key="BotonDesplegable" TargetType="Border">
+        <Setter Property="WidthRequest" Value="{StaticResource AnchoBotonDesplegable}" />
+        <Setter Property="HeightRequest" Value="36" />
+        <Setter Property="HorizontalOptions" Value="Start" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="StrokeShape" Value="RoundRectangle 4" />
+        <Setter Property="StrokeThickness" Value="1" />
+        <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource LineaClaro}, Dark={StaticResource LineaOscuro}}" />
+        <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource TarjetaClaro}, Dark={StaticResource TarjetaOscuro}}" />
+    </Style>
+
+    <Style x:Key="TextoBotonDesplegable" TargetType="Label">
+        <Setter Property="FontSize" Value="{StaticResource TextoChico}" />
+        <Setter Property="FontAttributes" Value="Bold" />
+        <Setter Property="VerticalOptions" Value="Center" />
+        <Setter Property="TextColor" Value="{AppThemeBinding Light={StaticResource EnlaceClaro}, Dark={StaticResource EnlaceOscuro}}" />
+    </Style>
+
+    <!-- Íconos de contorno (trazos de 24 x 24) -->
+    <Style x:Key="IconoContorno" TargetType="Path">
+        <Setter Property="Fill" Value="Transparent" />
+        <Setter Property="StrokeThickness" Value="1.8" />
+        <Setter Property="StrokeLineCap" Value="Round" />
+        <Setter Property="StrokeLineJoin" Value="Round" />
+        <Setter Property="Aspect" Value="Uniform" />
+        <Setter Property="HorizontalOptions" Value="Center" />
+        <Setter Property="VerticalOptions" Value="Center" />
+    </Style>
+
+    <Style TargetType="Editor">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+        <Setter Property="FontSize" Value="{StaticResource TextoNormal}" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="FontFamily" Value="{StaticResource Fuente}" />
+        <Setter Property="FontSize" Value="{StaticResource TextoNormal}" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="HeightRequest" Value="32" />
+        <Setter Property="Padding" Value="12,0" />
+    </Style>
+
+</ResourceDictionary>

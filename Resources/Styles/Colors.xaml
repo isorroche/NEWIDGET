@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+  Colores fijos de la interfaz (temas claro y oscuro).
+  Los colores de ESTADO no están acá: vienen del servicio y se derivan con ColorHelper.
+-->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Claro -->
+    <Color x:Key="TarjetaClaro">#FFFFFF</Color>
+    <Color x:Key="BordeTarjetaClaro">#E1E5EA</Color>
+    <Color x:Key="LineaClaro">#D5DAE1</Color>
+    <Color x:Key="DivisorClaro">#EEF0F3</Color>
+    <Color x:Key="TextoClaro">#161B22</Color>
+    <Color x:Key="TextoSecundarioClaro">#5B6470</Color>
+    <Color x:Key="ChipClaro">#EEF2F7</Color>
+    <Color x:Key="ChipTextoClaro">#2B3540</Color>
+    <Color x:Key="EnlaceClaro">#1D5FD1</Color>
+
+    <!-- Oscuro -->
+    <Color x:Key="TarjetaOscuro">#1D2127</Color>
+    <Color x:Key="BordeTarjetaOscuro">#2A2F37</Color>
+    <Color x:Key="LineaOscuro">#363C46</Color>
+    <Color x:Key="DivisorOscuro">#2A2F37</Color>
+    <Color x:Key="TextoOscuro">#E8EBEF</Color>
+    <Color x:Key="TextoSecundarioOscuro">#9AA3AF</Color>
+    <Color x:Key="ChipOscuro">#2A2F37</Color>
+    <Color x:Key="ChipTextoOscuro">#E8EBEF</Color>
+    <Color x:Key="EnlaceOscuro">#82B1FF</Color>
+
+    <!-- Comunes -->
+    <Color x:Key="Accion">#1D5FD1</Color>
+    <Color x:Key="BarraNormal">#2F6FE4</Color>
+    <Color x:Key="BarraBaja">#E0900B</Color>
+
+</ResourceDictionary>

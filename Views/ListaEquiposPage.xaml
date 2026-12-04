@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Lista de equipos del estado elegido en el semáforo.
+  Es un panel flotante propio (otra ventana), a la izquierda del semáforo y alineado abajo con él.
+  Comparte el ViewModel con el semáforo.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:h="clr-namespace:WidgetMonitor.Helpers"
+             xmlns:vm="clr-namespace:WidgetMonitor.ViewModels"
+             x:Class="WidgetMonitor.Views.ListaEquiposPage"
+             x:DataType="vm:SemaforoViewModel"
+             BackgroundColor="Transparent">
+
+    <!-- Encabezado fijo; los equipos se desplazan (como máximo 520 de alto, o menos si la pantalla es chica) -->
+    <Grid x:Name="Raiz" RowDefinitions="Auto,*">
+        <!-- Encabezado con el color del estado, cantidad y X para cerrar -->
+        <Grid ColumnDefinitions="Auto,*,Auto,32" ColumnSpacing="10" Padding="16,12,8,12" BackgroundColor="{Binding TinteLista}">
+            <Ellipse WidthRequest="12" HeightRequest="12" Fill="{Binding ColorLista}" VerticalOptions="Center" />
+            <Label Grid.Column="1" Text="{Binding TituloLista}" FontAttributes="Bold" TextColor="{Binding FrenteLista}" VerticalOptions="Center" />
+            <Label Grid.Column="2" Text="{Binding CantidadLista}" FontSize="{StaticResource TextoChico}" TextColor="{Binding FrenteLista}" VerticalOptions="Center" />
+            <Border Grid.Column="3" WidthRequest="32" HeightRequest="32" StrokeThickness="0" BackgroundColor="Transparent"
+                    StrokeShape="RoundRectangle 4" ToolTipProperties.Text="{h:T CerrarLista}" SemanticProperties.Description="{h:T CerrarLista}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding CerrarListaCommand}" />
+                </Border.GestureRecognizers>
+                <Path Style="{StaticResource IconoContorno}" WidthRequest="14" HeightRequest="14" Stroke="{Binding FrenteLista}"
+                      Data="{StaticResource IconoCerrar}" />
+            </Border>
+        </Grid>
+
+        <ScrollView x:Name="Desplazable" Grid.Row="1" MaximumHeightRequest="520" VerticalOptions="Start">
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Equipos}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="vm:EquipoFilaViewModel">
+                        <VerticalStackLayout>
+                            <BoxView HeightRequest="1" Color="{AppThemeBinding Light={StaticResource DivisorClaro}, Dark={StaticResource DivisorOscuro}}" />
+                            <Grid ColumnDefinitions="36,*,32" ColumnSpacing="12" Padding="16,12"
+                                  ToolTipProperties.Text="{h:T VerDetalle}" SemanticProperties.Description="{Binding DescripcionVerDetalle}">
+                                <Grid.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding AbrirDetalleCommand}" CommandParameter="{Binding Codigo}" />
+                                </Grid.GestureRecognizers>
+
+                                <!-- Ícono del TOM en el tono del estado -->
+                                <Border WidthRequest="36" HeightRequest="36" StrokeThickness="0" StrokeShape="RoundRectangle 4"
+                                        BackgroundColor="{Binding Tinte}" VerticalOptions="Center">
+                                    <Path Style="{StaticResource IconoContorno}" WidthRequest="24" HeightRequest="24" StrokeThickness="1.6"
+                                          Stroke="{Binding Frente}" Data="{Binding Tipo, Converter={StaticResource TrazoAGeometria}}" />
+                                </Border>
+
+                                <VerticalStackLayout Grid.Column="1" Spacing="3" VerticalOptions="Center">
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Text="{Binding Codigo}" FontAttributes="Bold" />
+                                        <Label Grid.Column="1" Text="{Binding Duracion}" Style="{StaticResource TextoSecundario}" VerticalOptions="Center" />
+                                    </Grid>
+                                    <Label Text="{Binding Sucursal}" Style="{StaticResource TextoSecundario}" />
+                                    <Label Text="{Binding Incidente}" FontSize="{StaticResource TextoChico}" />
+                                </VerticalStackLayout>
+
+                                <!-- Se abre en otra ventana: ícono de ver, no flecha -->
+                                <Border Grid.Column="2" WidthRequest="32" HeightRequest="32" StrokeThickness="0" StrokeShape="RoundRectangle 4"
+                                        VerticalOptions="Center"
+                                        BackgroundColor="{AppThemeBinding Light={StaticResource ChipClaro}, Dark={StaticResource ChipOscuro}}">
+                                    <Path Style="{StaticResource IconoContorno}" WidthRequest="17" HeightRequest="17"
+                                          Stroke="{AppThemeBinding Light={StaticResource ChipTextoClaro}, Dark={StaticResource ChipTextoOscuro}}"
+                                          Data="{StaticResource IconoOjo}" />
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

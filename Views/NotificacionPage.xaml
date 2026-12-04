@@ -1,0 +1,47 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Notificación "De Widget": toda la tarjeta con el color del estado del incidente.
+  Se cierra sola después del tiempo configurado; la barra inferior muestra lo que falta.
+  Con "Mantener en pantalla" no hay barra y queda hasta que el usuario la abre o la cierra.
+  Al pasar el mouse se pausa. Clic: abre el detalle del equipo.
+-->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:h="clr-namespace:WidgetMonitor.Helpers"
+             x:Class="WidgetMonitor.Views.NotificacionPage"
+             x:Name="Pagina">
+
+    <Grid x:Name="Tarjeta" RowDefinitions="Auto,*,4">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="Abrir_Tapped" />
+            <PointerGestureRecognizer PointerEntered="Mouse_Entro" PointerExited="Mouse_Salio" />
+        </Grid.GestureRecognizers>
+
+        <Grid ColumnDefinitions="*,32" Padding="16,8,8,0">
+            <Label x:Name="Encabezado" Text="{h:T NuevoIncidenteAhora}" FontSize="{StaticResource TextoChico}" FontAttributes="Bold" VerticalOptions="Center" />
+            <Border Grid.Column="1" WidthRequest="32" HeightRequest="32" StrokeThickness="0" BackgroundColor="Transparent"
+                    StrokeShape="RoundRectangle 4" ToolTipProperties.Text="{h:T CerrarNotificacion}" SemanticProperties.Description="{h:T CerrarNotificacion}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Cerrar_Tapped" />
+                </Border.GestureRecognizers>
+                <Path x:Name="IconoCerrar" Style="{StaticResource IconoContorno}" WidthRequest="14" HeightRequest="14" Data="{StaticResource IconoCerrar}" />
+            </Border>
+        </Grid>
+
+        <Grid Grid.Row="1" ColumnDefinitions="44,*" ColumnSpacing="14" Padding="16,4,16,14">
+            <Border x:Name="RecuadroTom" WidthRequest="44" HeightRequest="44" StrokeThickness="0" StrokeShape="RoundRectangle 4" VerticalOptions="Center">
+                <Path x:Name="IconoTom" Style="{StaticResource IconoContorno}" WidthRequest="28" HeightRequest="28" StrokeThickness="1.6" />
+            </Border>
+            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                <Label x:Name="TextoCodigo" FontAttributes="Bold" />
+                <Label x:Name="TextoSucursal" FontSize="{StaticResource TextoChico}" />
+                <Label x:Name="TextoIncidente" FontAttributes="Bold" Margin="0,4,0,0" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Tiempo restante -->
+        <Grid Grid.Row="2" x:Name="RielTiempo">
+            <BoxView x:Name="BarraTiempo" HorizontalOptions="Start" />
+        </Grid>
+    </Grid>
+</ContentPage>

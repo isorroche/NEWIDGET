@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  Fila de incidente con la acción "Agregar descargo" oculta:
+  al hacer clic en la fila, el contenido se corre a la izquierda y entra el botón azul desde la derecha.
+-->
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:h="clr-namespace:WidgetMonitor.Helpers"
+             xmlns:vm="clr-namespace:WidgetMonitor.ViewModels"
+             x:Class="WidgetMonitor.Views.IncidenteFila"
+             x:DataType="vm:IncidenteItemViewModel">
+
+    <VerticalStackLayout Spacing="8">
+
+        <Grid IsClippedToBounds="True">
+
+            <!-- Contenido de la fila -->
+            <Grid x:Name="Contenido" ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" BackgroundColor="Transparent">
+                <Grid.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AlternarReveladoCommand}" />
+                </Grid.GestureRecognizers>
+
+                <!-- Principal: recuadro con ícono de alerta en el color del estado del incidente -->
+                <Border x:Name="IconoPrincipal" Grid.Column="0" WidthRequest="36" HeightRequest="36" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 4" BackgroundColor="{Binding ColorTinte}" VerticalOptions="Center">
+                    <Path Style="{StaticResource IconoContorno}" WidthRequest="18" HeightRequest="18" StrokeThickness="2"
+                          Stroke="{Binding ColorFrente}"
+                          Data="{StaticResource IconoAlerta}" />
+                </Border>
+
+                <!-- Desplegados: punto con el color del estado del incidente -->
+                <Ellipse x:Name="Punto" Grid.Column="0" WidthRequest="8" HeightRequest="8" VerticalOptions="Center"
+                         Fill="{Binding ColorEstado}" />
+
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <!-- Las fallas se crean en la herramienta principal y pueden tener nombres largos:
+                         como máximo 2 renglones con "…" al final; el nombre completo, al pasar el mouse -->
+                    <Label x:Name="Titulo" Text="{Binding Descripcion}" MaxLines="2" LineBreakMode="TailTruncation"
+                           ToolTipProperties.Text="{Binding Descripcion}" />
+                    <Label Text="{Binding Inicio}" Style="{StaticResource TextoSecundario}" />
+                </VerticalStackLayout>
+
+                <!-- Duración -->
+                <Border x:Name="ChipDuracion" Grid.Column="2" VerticalOptions="Center" Padding="8,2" StrokeThickness="0"
+                        StrokeShape="RoundRectangle 4"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource ChipClaro}, Dark={StaticResource ChipOscuro}}">
+                    <HorizontalStackLayout Spacing="5">
+                        <Path Style="{StaticResource IconoContorno}" WidthRequest="13" HeightRequest="13" StrokeThickness="2.2"
+                              Stroke="{AppThemeBinding Light={StaticResource ChipTextoClaro}, Dark={StaticResource ChipTextoOscuro}}"
+                              Data="{StaticResource IconoReloj}" />
+                        <Label Text="{Binding Duracion}" FontSize="{StaticResource TextoChico}" FontAttributes="Bold"
+                               TextColor="{AppThemeBinding Light={StaticResource ChipTextoClaro}, Dark={StaticResource ChipTextoOscuro}}" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Acción oculta: entra desde la derecha -->
+            <Border x:Name="Accion" WidthRequest="52" HorizontalOptions="End" TranslationX="52" StrokeThickness="0"
+                    StrokeShape="RoundRectangle 4" BackgroundColor="{StaticResource Accion}"
+                    ToolTipProperties.Text="{h:T AgregarDescargo}"
+                    SemanticProperties.Description="{h:T AgregarDescargo}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Command="{Binding AbrirDescargoCommand}" />
+                </Border.GestureRecognizers>
+                <Path Style="{StaticResource IconoContorno}" WidthRequest="20" HeightRequest="20" Stroke="White"
+                      Data="{StaticResource IconoAgregarDescargo}" />
+            </Border>
+        </Grid>
+
+        <!-- Formulario de descargo: el texto no se muestra después de enviarlo -->
+        <VerticalStackLayout x:Name="Formulario" Spacing="8" IsVisible="{Binding Editando}">
+            <Label Text="{h:T DescargoDelIncidente}" FontSize="{StaticResource TextoChico}" FontAttributes="Bold" />
+            <Editor Text="{Binding Borrador}" Placeholder="{h:T EscribirDescargo}" HeightRequest="72" AutoSize="Disabled" />
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="End">
+                <Button Text="{h:T Cancelar}" Command="{Binding CancelarCommand}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource TarjetaClaro}, Dark={StaticResource TarjetaOscuro}}"
+                        TextColor="{AppThemeBinding Light={StaticResource TextoClaro}, Dark={StaticResource TextoOscuro}}"
+                        BorderColor="{AppThemeBinding Light={StaticResource LineaClaro}, Dark={StaticResource LineaOscuro}}" BorderWidth="1" />
+                <Button Text="{h:T Enviar}" Command="{Binding EnviarCommand}" BackgroundColor="{StaticResource Accion}" TextColor="White" FontAttributes="Bold" />
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+    </VerticalStackLayout>
+</ContentView>

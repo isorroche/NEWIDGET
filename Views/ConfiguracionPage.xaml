@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:h="clr-namespace:WidgetMonitor.Helpers"
+             xmlns:vm="clr-namespace:WidgetMonitor.ViewModels"
+             x:Class="WidgetMonitor.Views.ConfiguracionPage"
+             x:DataType="vm:ConfiguracionViewModel"
+             BackgroundColor="Transparent">
+
+    <!-- Título fijo arriba; las tarjetas se desplazan si la ventana no entra en la pantalla -->
+    <Grid x:Name="Raiz" Padding="16,16,16,12" RowDefinitions="Auto,*">
+
+        <Grid x:Name="Titulo" ColumnDefinitions="*,36">
+            <Label Text="{h:T Configuracion}" FontSize="{StaticResource TextoTitulo}" FontAttributes="Bold" VerticalOptions="Center" Margin="4,0,0,0" />
+            <Border Grid.Column="1" WidthRequest="36" HeightRequest="36" StrokeThickness="0" BackgroundColor="Transparent"
+                    StrokeShape="RoundRectangle 4" ToolTipProperties.Text="{h:T Cerrar}" SemanticProperties.Description="{h:T CerrarConfiguracion}">
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="Cerrar_Tapped" />
+                </Border.GestureRecognizers>
+                <Path Style="{StaticResource IconoContorno}" WidthRequest="16" HeightRequest="16"
+                      Stroke="{AppThemeBinding Light={StaticResource TextoSecundarioClaro}, Dark={StaticResource TextoSecundarioOscuro}}"
+                      Data="{StaticResource IconoCerrar}" />
+            </Border>
+        </Grid>
+
+        <ScrollView x:Name="Desplazable" Grid.Row="1" Margin="0,12,0,0">
+        <VerticalStackLayout x:Name="Contenido" Spacing="12">
+
+        <!-- Notificaciones -->
+        <Border Style="{StaticResource Tarjeta}" Padding="{StaticResource MargenTarjeta}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{h:T Notificaciones}" Style="{StaticResource Rotulo}" />
+                <Label Text="{h:T TipoNotificacion}" FontAttributes="Bold" />
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <Border Style="{StaticResource Tarjeta}" Padding="12">
+                        <VerticalStackLayout Spacing="6">
+                            <RadioButton Content="{h:T DeWidget}" GroupName="TipoNotificacion" IsChecked="{Binding EsWidget}" />
+                            <Label Text="{h:T DeWidgetDescripcion}" Style="{StaticResource TextoSecundario}" />
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource Tarjeta}" Padding="12">
+                        <VerticalStackLayout Spacing="6">
+                            <RadioButton Content="{h:T DeWindows}" GroupName="TipoNotificacion" IsChecked="{Binding EsWindows}" />
+                            <Label Text="{h:T DeWindowsDescripcion}" Style="{StaticResource TextoSecundario}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Solo aplica a la notificación del Widget -->
+                <VerticalStackLayout Spacing="6" IsVisible="{Binding EsWidget}">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{h:T TiempoEnPantalla}" />
+                        <Label Grid.Column="1" Text="{Binding TextoSegundos}" FontAttributes="Bold" />
+                    </Grid>
+                    <Slider Minimum="5" Maximum="60" Value="{Binding Segundos}" IsEnabled="{Binding PermiteElegirSegundos}"
+                            SemanticProperties.Description="{h:T TiempoEnPantalla}" />
+                    <!-- Deshabilita el tiempo (no lo oculta) para que la ventana no cambie de alto -->
+                    <!-- Clic en toda la fila: activa o desactiva -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8" Margin="0,4,0,0" BackgroundColor="Transparent"
+                          SemanticProperties.Description="{h:T MantenerEnPantalla}">
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="HastaCerrar_Tapped" />
+                        </Grid.GestureRecognizers>
+                        <!-- Indicador redondo, igual a los RadioButton de esta pantalla (la casilla nativa es cuadrada).
+                             Medidas de WinUI: aro de 20 y punto de 12; colores en el código (acento de Windows). -->
+                        <Grid WidthRequest="20" HeightRequest="20" VerticalOptions="Start" Margin="0,1,0,0">
+                            <Ellipse x:Name="AroMantener" StrokeThickness="1" />
+                            <Ellipse x:Name="PuntoMantener" WidthRequest="12" HeightRequest="12"
+                                     HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Grid>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                            <Label Text="{h:T MantenerEnPantalla}" />
+                            <Label Text="{h:T MantenerDescripcion}" Style="{StaticResource TextoSecundario}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Apariencia: se aplica al instante -->
+        <Border Style="{StaticResource Tarjeta}" Padding="{StaticResource MargenTarjeta}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{h:T Apariencia}" Style="{StaticResource Rotulo}" />
+                <!-- Tema a la izquierda e idioma a la derecha, para que la ventana no sea tan alta.
+                     Las opciones, una debajo de la otra: en fila, "Según Windows" no entraba
+                     (WinUI les da 120 de ancho mínimo a los RadioButton) -->
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{h:T Tema}" FontAttributes="Bold" />
+                        <VerticalStackLayout Spacing="0">
+                            <RadioButton Content="{h:T Claro}" GroupName="Tema" IsChecked="{Binding EsClaro}" />
+                            <RadioButton Content="{h:T Oscuro}" GroupName="Tema" IsChecked="{Binding EsOscuro}" />
+                            <RadioButton Content="{h:T SegunWindows}" GroupName="Tema" IsChecked="{Binding EsSistema}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Cada idioma con su propio nombre (así lo encuentra quien no entiende el otro) -->
+                    <VerticalStackLayout Grid.Column="1" Spacing="12">
+                        <Label Text="{h:T Idioma}" FontAttributes="Bold" />
+                        <VerticalStackLayout Spacing="0">
+                            <RadioButton Content="Español" GroupName="Idioma" IsChecked="{Binding EsEspanol}" />
+                            <RadioButton Content="English" GroupName="Idioma" IsChecked="{Binding EsIngles}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <Label Text="{Binding Version}" Style="{StaticResource TextoSecundario}" HorizontalOptions="Center" Margin="0,-6,0,0" />
+        </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>
