@@ -26,8 +26,8 @@ public partial class IncidenteItemViewModel : ObservableObject
     public string Duracion => Formatos.Duracion(DateTime.Now - Modelo.Inicio);
 
     public Color ColorEstado => Modelo.Estado.Color;
-    [ObservableProperty] Color colorTinte = Colors.Transparent;
-    [ObservableProperty] Color colorFrente = Colors.Black;
+    [ObservableProperty] public partial Color ColorTinte { get; set; } = Colors.Transparent;
+    [ObservableProperty] public partial Color ColorFrente { get; set; } = Colors.Black;
 
     public void ActualizarColores(bool oscuro)
     {
@@ -44,14 +44,14 @@ public partial class IncidenteItemViewModel : ObservableObject
     // ---- Descargo ----
 
     /// <summary>True mientras se ve el botón azul que entra desde la derecha.</summary>
-    [ObservableProperty] bool revelado;
+    [ObservableProperty] public partial bool Revelado { get; set; }
 
     /// <summary>True mientras el formulario de descargo está abierto.</summary>
-    [ObservableProperty] bool editando;
+    [ObservableProperty] public partial bool Editando { get; set; }
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(EnviarCommand))]
-    string borrador = string.Empty;
+    public partial string Borrador { get; set; } = string.Empty;
 
     [RelayCommand]
     void AlternarRevelado()

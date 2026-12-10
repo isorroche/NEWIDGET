@@ -60,8 +60,8 @@ public partial class DetalleEquipoViewModel : ObservableObject
     // ---- Estado operativo (color configurable) ----
     public string EstadoNombre => _equipo?.Estado.Nombre ?? string.Empty;
     public Color ColorEstado => _equipo?.Estado.Color ?? Colors.Gray;
-    [ObservableProperty] Color colorEstadoTinte = Colors.Transparent;
-    [ObservableProperty] Color colorEstadoFrente = Colors.Black;
+    [ObservableProperty] public partial Color ColorEstadoTinte { get; set; } = Colors.Transparent;
+    [ObservableProperty] public partial Color ColorEstadoFrente { get; set; } = Colors.Black;
 
     void ActualizarColores()
     {
@@ -69,13 +69,14 @@ public partial class DetalleEquipoViewModel : ObservableObject
         ColorEstadoTinte = ColorHelper.Tinte(ColorEstado, oscuro);
         ColorEstadoFrente = ColorHelper.FrenteSobreTinte(ColorEstado, oscuro);
         foreach (var i in Incidentes) i.ActualizarColores(oscuro);
+        OnPropertyChanged(nameof(ColorTextoPorcentaje));
     }
 
     // ---- Modo compacto (clic en el ícono del TOM) ----
     // Vale solo para esta ventana: cada detalle se abre completo.
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(Expandido), nameof(TextoBotonCompacto))]
-    bool compacto;
+    public partial bool Compacto { get; set; }
 
     public bool Expandido => !Compacto;
     public string TextoBotonCompacto => Compacto ? Textos.T("MostrarDetalleCompleto") : Textos.T("Minimizar");
@@ -93,7 +94,7 @@ public partial class DetalleEquipoViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TextoBotonIncidentes))]
-    bool incidentesExpandidos;
+    public partial bool IncidentesExpandidos { get; set; }
 
     public string TextoBotonIncidentes
     {
@@ -126,7 +127,7 @@ public partial class DetalleEquipoViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TextoBotonHoppers))]
-    bool hoppersExpandidos;
+    public partial bool HoppersExpandidos { get; set; }
 
     public string TextoBotonHoppers => HoppersExpandidos ? Textos.T("OcultarDetalle") : Textos.T("VerDetallePorHopper");
 

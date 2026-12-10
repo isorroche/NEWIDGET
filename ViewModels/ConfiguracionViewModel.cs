@@ -12,16 +12,17 @@ public partial class ConfiguracionViewModel : ObservableObject
 {
     public ConfiguracionViewModel()
     {
-        tipoNotificacion = PreferenciasUsuario.TipoNotificacion;
-        segundos = PreferenciasUsuario.SegundosNotificacion;
-        hastaCerrar = PreferenciasUsuario.NotificacionHastaCerrar;
-        tema = PreferenciasUsuario.Tema;
+        // Al asignar se vuelve a guardar el mismo valor y a aplicar el mismo tema: no cambia nada
+        TipoNotificacion = PreferenciasUsuario.TipoNotificacion;
+        Segundos = PreferenciasUsuario.SegundosNotificacion;
+        HastaCerrar = PreferenciasUsuario.NotificacionHastaCerrar;
+        Tema = PreferenciasUsuario.Tema;
     }
 
     // ---- Notificaciones ----
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(EsWidget), nameof(EsWindows))]
-    string tipoNotificacion;
+    public partial string TipoNotificacion { get; set; }
 
     public bool EsWidget
     {
@@ -40,14 +41,14 @@ public partial class ConfiguracionViewModel : ObservableObject
     /// <summary>Tiempo en pantalla de la notificación "De Widget", de 5 a 60 segundos.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TextoSegundos))]
-    double segundos;
+    public partial double Segundos { get; set; }
 
     public string TextoSegundos => HastaCerrar ? Textos.T("SinLimite") : $"{(int)Segundos} s";
 
     /// <summary>La notificación queda en pantalla hasta que el usuario la abre o la cierra.</summary>
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(TextoSegundos), nameof(PermiteElegirSegundos))]
-    bool hastaCerrar;
+    public partial bool HastaCerrar { get; set; }
 
     public bool PermiteElegirSegundos => !HastaCerrar;
 
@@ -63,7 +64,7 @@ public partial class ConfiguracionViewModel : ObservableObject
     // ---- Apariencia ----
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(EsClaro), nameof(EsOscuro), nameof(EsSistema))]
-    string tema;
+    public partial string Tema { get; set; }
 
     public bool EsClaro { get => Tema == "Claro"; set { if (value) Tema = "Claro"; } }
     public bool EsOscuro { get => Tema == "Oscuro"; set { if (value) Tema = "Oscuro"; } }

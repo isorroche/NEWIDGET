@@ -28,7 +28,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVersion)" />
     <PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.0" />
-    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <!-- Ícono en la bandeja del sistema (junto al reloj) -->
     <PackageReference Include="H.NotifyIcon.WinUI" Version="2.3.0" />
     <!-- Dibujo del ícono de la bandeja con el color del estado -->

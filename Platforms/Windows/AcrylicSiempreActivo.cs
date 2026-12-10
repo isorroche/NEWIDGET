@@ -25,6 +25,8 @@ sealed class AcrylicSiempreActivo : SystemBackdrop
         _configuracion = new SystemBackdropConfiguration { IsInputActive = true };
         _raiz = xamlRoot.Content as FrameworkElement;
         if (_raiz is not null) _raiz.ActualThemeChanged += AlCambiarTema;
+        // El tema elegido en Configuración cambia el de la app; WinUI no siempre avisa a la ventana
+        if (Microsoft.Maui.Controls.Application.Current is { } app) app.RequestedThemeChanged += AlCambiarTemaApp;
         AplicarTema();
 
         _controlador = new DesktopAcrylicController();
@@ -37,6 +39,7 @@ sealed class AcrylicSiempreActivo : SystemBackdrop
         base.OnTargetDisconnected(destino);
 
         if (_raiz is not null) _raiz.ActualThemeChanged -= AlCambiarTema;
+        if (Microsoft.Maui.Controls.Application.Current is { } app) app.RequestedThemeChanged -= AlCambiarTemaApp;
         _raiz = null;
 
         _controlador?.RemoveSystemBackdropTarget(destino);
@@ -54,6 +57,8 @@ sealed class AcrylicSiempreActivo : SystemBackdrop
         => AplicarTema();
 
     void AlCambiarTema(FrameworkElement sender, object args) => AplicarTema();
+
+    void AlCambiarTemaApp(object? sender, Microsoft.Maui.Controls.AppThemeChangedEventArgs e) => AplicarTema();
 
     /// <summary>
     /// El tema sale de la app (Claro, Oscuro o Según Windows), no de la ventana: una ventana recién creada

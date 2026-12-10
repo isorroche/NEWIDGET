@@ -18,6 +18,17 @@ public partial class SemaforoViewModel : ObservableObject
         _servicio = servicio;
         _ventanas = ventanas;
         Textos.IdiomaCambiado += AlCambiarIdioma;
+        if (Application.Current is not null)
+            Application.Current.RequestedThemeChanged += (_, _) => AlCambiarTema();
+    }
+
+    /// <summary>Los tonos suaves se calculan según el tema: al cambiarlo se recalculan.</summary>
+    void AlCambiarTema()
+    {
+        OnPropertyChanged(nameof(TinteLista));
+        OnPropertyChanged(nameof(FrenteLista));
+        foreach (var l in Luces) l.RefrescarTema();
+        LlenarLista();   // las filas calculan su tono al crearse
     }
 
     DateTime _ultimaActualizacion;
@@ -39,7 +50,7 @@ public partial class SemaforoViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ListaAbierta), nameof(TituloLista), nameof(CantidadLista), nameof(ColorLista), nameof(TinteLista), nameof(FrenteLista))]
-    EstadoOperativo? estadoSeleccionado;
+    public partial EstadoOperativo? EstadoSeleccionado { get; set; }
 
     public bool ListaAbierta => EstadoSeleccionado is not null;
     public string TituloLista => EstadoSeleccionado?.Nombre ?? string.Empty;
@@ -48,8 +59,8 @@ public partial class SemaforoViewModel : ObservableObject
     public Color TinteLista => EstadoSeleccionado is null ? Colors.Transparent : ColorHelper.Tinte(EstadoSeleccionado.Color, EsOscuro);
     public Color FrenteLista => EstadoSeleccionado is null ? Colors.Black : ColorHelper.FrenteSobreTinte(EstadoSeleccionado.Color, EsOscuro);
 
-    [ObservableProperty] string textoTotal = string.Empty;
-    [ObservableProperty] string textoActualizacion = string.Empty;
+    [ObservableProperty] public partial string TextoTotal { get; set; } = string.Empty;
+    [ObservableProperty] public partial string TextoActualizacion { get; set; } = string.Empty;
 
     static bool EsOscuro => Application.Current?.RequestedTheme == AppTheme.Dark;
 
@@ -138,9 +149,11 @@ public partial class LuzViewModel : ObservableObject
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(ColorResaltado))]
-    bool seleccionada;
+    public partial bool Seleccionada { get; set; }
 
     /// <summary>Franja que "nace" de la luz cuando está seleccionada.</summary>
+    public void RefrescarTema() => OnPropertyChanged(nameof(ColorResaltado));
+
     public Color ColorResaltado => Seleccionada
         ? ColorHelper.Tinte(Estado.Color, Application.Current?.RequestedTheme == AppTheme.Dark)
         : Colors.Transparent;
